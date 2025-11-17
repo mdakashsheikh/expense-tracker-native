@@ -1,0 +1,24 @@
+import { colors } from '@/constants/theme';
+import { ScreenWrapperProps } from '@/types';
+import React from 'react';
+import { Dimensions, Platform, StatusBar, StyleSheet, View } from 'react-native';
+
+const { height } =  Dimensions.get('window');
+
+const ScreenWrapper = ({style, children}: ScreenWrapperProps) => {
+    let paddingTop = Platform.OS === 'android' ? 35 : 0.06 * height;
+  return (
+    <View style={[{
+        flex: 1, 
+        paddingTop,
+        backgroundColor: colors.neutral900
+    }, style]}>
+        <StatusBar barStyle={"light-content"}/>
+        {children}
+    </View>
+  )
+}
+
+export default ScreenWrapper
+
+const styles = StyleSheet.create({})
